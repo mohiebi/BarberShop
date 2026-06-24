@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source "../views";
+@source "../js";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-bordeaux: var(--bordeaux);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Dark luxury barber palette */
+  --background: oklch(0.16 0.006 60);
+  --foreground: oklch(0.93 0.012 80);
+  --card: oklch(0.2 0.008 60);
+  --card-foreground: oklch(0.93 0.012 80);
+  --popover: oklch(0.18 0.008 60);
+  --popover-foreground: oklch(0.93 0.012 80);
+  --primary: oklch(0.78 0.1 85);
+  --primary-foreground: oklch(0.18 0.01 60);
+  --secondary: oklch(0.27 0.014 60);
+  --secondary-foreground: oklch(0.93 0.012 80);
+  --muted: oklch(0.24 0.01 60);
+  --muted-foreground: oklch(0.7 0.018 75);
+  --accent: oklch(0.35 0.04 50);
+  --accent-foreground: oklch(0.95 0.012 80);
+  --destructive: oklch(0.5 0.16 25);
+  --destructive-foreground: oklch(0.95 0.012 80);
+  --border: oklch(0.32 0.012 60);
+  --input: oklch(0.3 0.012 60);
+  --ring: oklch(0.78 0.1 85);
+  --gold: oklch(0.8 0.11 85);
+  --gold-foreground: oklch(0.18 0.01 60);
+  --bordeaux: oklch(0.46 0.15 25);
+  --chart-1: oklch(0.78 0.1 85);
+  --chart-2: oklch(0.55 0.06 50);
+  --chart-3: oklch(0.46 0.15 25);
+  --chart-4: oklch(0.7 0.018 75);
+  --chart-5: oklch(0.4 0.02 60);
+  --sidebar: oklch(0.18 0.008 60);
+  --sidebar-foreground: oklch(0.93 0.012 80);
+  --sidebar-primary: oklch(0.78 0.1 85);
+  --sidebar-primary-foreground: oklch(0.18 0.01 60);
+  --sidebar-accent: oklch(0.27 0.014 60);
+  --sidebar-accent-foreground: oklch(0.93 0.012 80);
+  --sidebar-border: oklch(0.32 0.012 60);
+  --sidebar-ring: oklch(0.78 0.1 85);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+/* ============ Premium barber utilities ============ */
+@utility text-gold {
+  color: var(--gold);
+}
+
+@utility bg-grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility gold-gradient-text {
+  background: linear-gradient(120deg, oklch(0.88 0.09 90), oklch(0.72 0.12 80), oklch(0.92 0.06 92));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-luxury {
+  box-shadow: 0 24px 60px -24px oklch(0 0 0 / 0.7);
+}
+
+@utility shadow-gold {
+  box-shadow: 0 0 0 1px oklch(0.78 0.1 85 / 0.25), 0 18px 48px -20px oklch(0.78 0.1 85 / 0.35);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(var(--tw-rotate, 0deg)); }
+  50% { transform: translateY(-18px) rotate(var(--tw-rotate, 0deg)); }
+}
+
+@keyframes barber-stripes {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 64px; }
+}
+
+@keyframes blade-travel {
+  0% { transform: translateY(-10%) scaleY(0.4); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(110%) scaleY(1); opacity: 0; }
+}
+
+@keyframes signature-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+}
+.reveal-on-scroll.is-visible {
+  animation: reveal-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html {
+  scroll-behavior: smooth;
+}
